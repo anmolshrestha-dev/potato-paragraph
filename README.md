@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Potato Paragraph
 
-## Getting Started
+A small Next.js blog: a public journal plus an authoring surface with full
+create / read / update / delete.
 
-First, run the development server:
+Posts live in PostgreSQL via Prisma.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env      # then set DATABASE_URL
+npm install
+npm run db:migrate        # create the schema
+npm run db:seed           # optional: load the three starter posts
+npm run dev               # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script             | What it does                                        |
+| ------------------ | --------------------------------------------------- |
+| `npm run db:migrate` | Create and apply a migration (development)        |
+| `npm run db:deploy`  | Apply existing migrations (CI / production)       |
+| `npm run db:seed`    | Upsert `prisma/seed-posts.json` — safe to re-run  |
+| `npm run db:studio`  | Browse the data in Prisma Studio                  |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`dev` and `build` run `prisma generate` first, so the client is always in sync
+with the schema.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+| Route              | What it is                                              |
+| ------------------ | ------------------------------------------------------- |
+| `/`                | Landing page with the three most recent posts           |
+| `/blog`            | Journal index — featured post, grid, category filter    |
+| `/blog/[slug]`     | Article page (published posts only; drafts 404)         |
+| `/admin/blog`      | Post list with search and draft/published filters       |
+| `/admin/blog/new`  | Editor for a new post                                   |
+| `/admin/blog/[id]` | Editor for an existing post                             |
 
-To learn more about Next.js, take a look at the following resources:
+Also served: `/sitemap.xml` (published posts only) and `/robots.txt`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+API: `GET|POST /api/posts`, `GET|PATCH|DELETE /api/posts/[id]`,
+`POST /api/posts/upload`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`GET /api/posts` returns published posts only unless called with
+`?includeDrafts=1`; it also accepts `search`, `category` and `status`.
 
-## Deploy on Vercel
+## How it works
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Storage** — PostgreSQL through Prisma. One model, `BlogPost`, in
+  `prisma/schema.prisma`. Every page and route handler goes through
+  `lib/posts.ts` rather than touching the client directly, so query shapes stay
+  in one place; `lib/prisma.ts` holds the pooled client singleton.
+- **Ordering** — newest published first, with drafts (no publish date) at the
+  end ordered by when they were written. Backed by the
+  `[status, publishedAt desc]` index.
+- **Editor** — TipTap, trimmed to what an article actually needs: bold, italic,
+  underline, strikethrough, two heading levels, lists, quote, code block,
+  divider, links and images.
+- **Body format** — posts are stored as HTML and rendered with
+  `dangerouslySetInnerHTML`. Everything is put through the allowlist sanitiser
+  in `lib/sanitize.ts` on save *and* on render, so unknown tags, `on*`
+  handlers and `javascript:` URLs never survive.
+- **Images** — uploaded to `public/uploads` and served from `/uploads/...`
+  (git-ignored). Replace `app/api/posts/upload/route.ts` with an object store
+  before deploying to a host with a read-only filesystem.
+- **Styling** — Tailwind v4 with a small theme in `app/globals.css`. The
+  `.article` class styles rendered post bodies and is reused inside the editor,
+  so drafting looks like reading.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## SEO
+
+Each post carries `metaTitle`, `metaDescription`, `canonicalUrl` and
+`focusKeyword` alongside the editorial fields. The first two fall back to the
+title and excerpt, so a post is never left without metadata.
+
+The editor has a **Search engine optimization** panel with length counters for
+the title (40–60) and description (120–160), a canonical URL override, a live
+search-result preview, and a scored checklist. Setting a focus keyword adds
+three more checks — keyword in the title, in the first 300 words, and in the
+body.
+
+On the article page that becomes: `<title>`, description, keywords, a
+self-referencing canonical (or the override), Open Graph article tags with
+published/modified times, a Twitter card, and two JSON-LD blocks —
+`BlogPosting` and `BreadcrumbList`.
+
+`/sitemap.xml` lists published posts only and is regenerated per request;
+`/robots.txt` disallows `/admin` and `/api/`; drafts and missing posts return
+`noindex`.
+
+Set `NEXT_PUBLIC_SITE_URL` in production — canonicals, JSON-LD and the sitemap
+all resolve against it, and it defaults to `http://localhost:3000`.
+
+## Before deploying
+
+- `/admin/*` and the write endpoints have **no authentication**. Add an auth
+  check in `app/admin/layout.tsx` and in the `POST`/`PATCH`/`DELETE` handlers.
+- Run `npm run db:deploy` (not `db:migrate`) against a production database.
+- Local uploads assume a writable filesystem — see the images note above.
+- On serverless, point `DATABASE_URL` at a pooled connection (PgBouncer, Neon,
+  Supabase pooler) rather than the database's direct port.

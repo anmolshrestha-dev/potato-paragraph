@@ -1,0 +1,53 @@
+// Blog schema for Potato Paragraph.
+//
+// Run `npx prisma migrate dev` after editing, then `npm run db:seed` to load
+// the starter posts from data/posts.json.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model BlogPost {
+  id    String @id @default(cuid())
+  slug  String @unique
+  title String
+
+  category String?
+  excerpt  String? @db.Text
+  /// Article body as sanitised HTML, produced by the rich text editor.
+  body     String  @db.Text
+
+  coverImage String?
+  coverAlt   String?
+  readTime   String?
+  tags       String[] @default([])
+  author     String?
+
+  // --- search engine optimization; all fall back to the fields above ---
+  metaTitle       String?
+  metaDescription String? @db.Text
+  /// Overrides the self-referencing canonical when the post lives elsewhere.
+  canonicalUrl    String?
+  /// Authoring aid only — drives the editor checklist, never rendered.
+  focusKeyword    String?
+
+  status      BlogStatus @default(DRAFT)
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  // Covers the public feed: published posts, newest first.
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([category])
+  @@index([publishedAt(sort: Desc)])
+}

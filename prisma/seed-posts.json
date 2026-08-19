@@ -1,0 +1,74 @@
+[
+  {
+    "id": "5f3a1c62-0a5b-4c9e-9f21-2c7a41d8e001",
+    "slug": "writing-in-small-pieces",
+    "title": "Writing in small pieces",
+    "category": "Essays",
+    "excerpt": "A paragraph is a complete unit of thought. Treating it as the atom of writing — rather than the essay, or the post — changes what gets finished.",
+    "body": "<p>Most writing advice starts with the essay: pick a thesis, outline it, fill it in. That works when you already know what you think. It fails badly when you don't, which is most of the time.</p><h2>The paragraph as a unit</h2><p>A paragraph makes one point and stops. It can be written in a sitting, judged on its own, and thrown away without grief. An essay can do none of these things — which is why so many of them stay unfinished in a drafts folder.</p><blockquote><p>Finish something small today rather than nothing large.</p></blockquote><p>When the paragraph is the unit, the work becomes accumulation instead of construction. You write thirty of them; six are good; those six know what they want to become.</p><h3>What this looks like in practice</h3><ul><li>Keep one file, not one file per idea.</li><li>Write the paragraph before you know the argument.</li><li>Reread weekly, delete freely, and promote whatever survives.</li></ul><p>The essay still gets written. It just gets written last, out of parts that already proved themselves.</p>",
+    "coverImage": null,
+    "coverAlt": null,
+    "readTime": "2 min read",
+    "tags": [
+      "writing",
+      "process"
+    ],
+    "author": "Anmol Shrestha",
+    "status": "PUBLISHED",
+    "publishedAt": "2026-07-28T09:00:00.000Z",
+    "createdAt": "2026-07-27T16:20:00.000Z",
+    "updatedAt": "2026-07-28T09:00:00.000Z",
+    "metaTitle": "Writing in small pieces: the paragraph as a unit",
+    "metaDescription": "A paragraph is a complete unit of thought. Treating it as the atom of writing, rather than the essay, changes what actually gets finished.",
+    "canonicalUrl": null,
+    "focusKeyword": "writing in small pieces"
+  },
+  {
+    "id": "5f3a1c62-0a5b-4c9e-9f21-2c7a41d8e002",
+    "slug": "notes-on-editing-your-own-work",
+    "title": "Notes on editing your own work",
+    "category": "Craft",
+    "excerpt": "You cannot edit and write with the same head. The trick is not discipline — it is putting enough distance between the two passes that you forget what you meant.",
+    "body": "<p>Editing your own draft is an exercise in forgetting. While the sentence is fresh you still hear the version you intended, and it drowns out the version you actually wrote.</p><h2>Make yourself a stranger</h2><p>Time is the cheapest distance. A day is usually enough; a week is better. Failing that, change the shape of the text — read it in a different font, on a different device, or out loud. Anything that stops your eye from sliding.</p><h3>The passes</h3><ol><li><strong>Structure.</strong> Does each section earn its place? Cut whole paragraphs before touching words.</li><li><strong>Argument.</strong> Is every claim supported, or merely asserted confidently?</li><li><strong>Line.</strong> Only now: rhythm, word choice, the small cruelties of punctuation.</li></ol><p>Doing these in the wrong order is the most common way to waste an afternoon polishing a paragraph you were always going to delete.</p><p>When you can no longer tell whether a change is an improvement, stop. That is not a failure of judgement; it is the signal that you have run out of distance and need to go away again.</p>",
+    "coverImage": null,
+    "coverAlt": null,
+    "readTime": "2 min read",
+    "tags": [
+      "editing",
+      "craft"
+    ],
+    "author": "Anmol Shrestha",
+    "status": "PUBLISHED",
+    "publishedAt": "2026-08-11T08:30:00.000Z",
+    "createdAt": "2026-08-10T19:05:00.000Z",
+    "updatedAt": "2026-08-19T11:33:54.203Z",
+    "metaTitle": "Notes on editing your own work",
+    "metaDescription": "You cannot edit and write with the same head. Put enough distance between the two passes that you forget what you meant, then work structure to line.",
+    "canonicalUrl": null,
+    "focusKeyword": "editing your own work"
+  },
+  {
+    "id": "5f3a1c62-0a5b-4c9e-9f21-2c7a41d8e003",
+    "slug": "a-quiet-interface-for-writing",
+    "title": "A quiet interface for writing",
+    "category": "Design",
+    "excerpt": "Every control on the screen is a small invitation to stop writing. Here is what survived when the editor was cut back to the parts that actually get used.",
+    "body": "<p>Writing tools tend to grow toolbars. Each button is defensible on its own, and the sum of them is a workspace that asks you to make thirty decisions before you make the first sentence.</p><h2>What earned its place</h2><p>Bold, italic, two heading levels, lists, a quote, a code block, links and images. That is the whole set. Everything an article needs and nothing that invites fiddling.</p><h3>What did not</h3><ul><li>Font and colour pickers — the page already has a typographic scale.</li><li>Text alignment — centred body copy is almost never right.</li><li>Tables — real ones are rare, and the ones people insert are usually lists.</li></ul><p>The test is simple: if a control would be used in fewer than one post in ten, it costs more attention than it returns. Take it out, and put the space back into the page where the words go.</p>",
+    "coverImage": null,
+    "coverAlt": null,
+    "readTime": "1 min read",
+    "tags": [
+      "design",
+      "editors"
+    ],
+    "author": "Anmol Shrestha",
+    "status": "DRAFT",
+    "publishedAt": null,
+    "createdAt": "2026-08-18T11:45:00.000Z",
+    "updatedAt": "2026-08-19T11:33:40.321Z",
+    "metaTitle": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "focusKeyword": null
+  }
+]
